@@ -1,0 +1,16 @@
+#ifndef NetDrv
+#define NetDrv
+
+#include "defines.h"
+
+#define MAX_AP_RECORDS 20
+
+enum NetDrv_Wifi_Status_en
+{
+    WIFI_DISCONNECTED = 0,
+    WIFI_CONNECTED
+};
+
+void NetDrv_Init();
+
+#endif

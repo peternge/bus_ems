@@ -52,6 +52,7 @@ void GpioCfg_ActivateMeasurement()
 
     cfg_error = gpio_set_level(GPIO_TRANS_0, 1);
     ESP_ERROR_CHECK(cfg_error);
+    vTaskDelay(pdMS_TO_TICKS(PARAM_TRANS_ACT_DEACT_TIME_MS_U32));
 }
 
 void GpioCfg_DeactivateMeasurement()
@@ -60,6 +61,7 @@ void GpioCfg_DeactivateMeasurement()
 
     cfg_error = gpio_set_level(GPIO_TRANS_0, 0);
     ESP_ERROR_CHECK(cfg_error);
+    vTaskDelay(pdMS_TO_TICKS(PARAM_TRANS_ACT_DEACT_TIME_MS_U32));
 }
 
 void GpioCfg_MeasureInputs(u8 activate_transistors)
@@ -67,7 +69,6 @@ void GpioCfg_MeasureInputs(u8 activate_transistors)
     if (activate_transistors)
     {
         GpioCfg_ActivateMeasurement();
-        vTaskDelay(pdMS_TO_TICKS(GPIO_TRANS_ACT_TIME_MS));
     }
     
     GpioCfg_InputValues.clamp_4 = gpio_get_level(GPIO_CLAMP_4);

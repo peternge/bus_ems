@@ -19,8 +19,6 @@
 #define GPIO_CMD_3              GPIO_NUM_16
 #define GPIO_CMD_4              GPIO_NUM_23
 
-#define GPIO_TRANS_ACT_TIME_MS  2 
-
 struct GpioCfg_InputValues_t
 {
     u8 clamp_4;

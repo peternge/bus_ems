@@ -39,6 +39,11 @@
         "stdint.h": "c",
         "adc_cali.h": "c",
         "esp_adc_cal.h": "c",
-        "adc_cali_scheme.h": "c"
-    }
+        "adc_cali_scheme.h": "c",
+        "gpiocfg.h": "c",
+        "reldrv.h": "c",
+        "adccfgmap.h": "c",
+        "netdrv.h": "c"
+    },
+    "idf.pythonInstallPath": "C:\\Users\\peter\\.espressif\\tools\\idf-python\\3.11.2\\python.exe"
 }

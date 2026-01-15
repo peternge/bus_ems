@@ -16,13 +16,25 @@ typedef char s8;
 typedef void task;
 
 /* Project Specific Defines */
+
+/* network and communication parameters */
+#define PARAM_WIFI_SSID_STR                              "apetito wlan"                         /* [-, str] WIFI SSID */
+#define PARAM_WIFI_PASS_STR                              "04309120775152084382"                 /* [-, str] password string for WIFI connection */
+#define PARAM_WIFI_SCAN_TIME_U32                         50                                     /* [ms, u32] max scan time for WIFI connection */
+
+/* task cycle time */
+#define PARAM_TASK_PERIOD_MS_U32                         500                                    /* [ms, u32] task period in ms */
+
+/* transistor wait time after measurement activation */
+#define PARAM_TRANS_ACT_DEACT_TIME_MS_U32                5                                      /* [ms, u32] wait time after measurement actication and deactivation (transistor edge) ms */
+
 /* thresholds and hysteresis for battery state */
 #define PARAM_BATTERY_ON_VOLTAGE_THRESHOLD_F             12.0f                                  /* [V, float] physical battery voltage threhold to switch into battery on state */
 #define PARAM_BATTERY_ON_VOLTAGE_THRESHOLD_HYST_F        0.2f                                   /* [V, float] negative physical hysteresis value to switch from battery on to battery low state */
 #define PARAM_BATTERY_LOW_VOLTAGE_THRESHOLD_F            10.0f                                  /* [V, float] physical battery voltage threhold to switch into battery low state */
 #define PARAM_BATTERY_LOW_VOLTAGE_THRESHOLD_HYST_F       0.2f                                   /* [V, float] negative physical hysteresis value to switch from battery low to battery off state */
-#define PARAM_CHARGER_TO_ENABLE_CYCLES                   2                                      /* [-, u8] task cycles to wait before charger gets enabled */
-#define PARAM_CHARGER_AFTER_DISABLED_CYCLES              2                                      /* [-, u8] task cycles to wait after charger gets disabled */
+#define PARAM_CHARGER_TO_ENABLE_CYCLES                   5                                      /* [-, u8] task cycles to wait before charger gets enabled */
+#define PARAM_CHARGER_AFTER_DISABLED_CYCLES              5                                      /* [-, u8] task cycles to wait after charger got disabled */
 
 /* mapping from clamp number to components */
 #define MACRO_BATTERY_0_CLAMP_VOLTAGE_F                  VoltMeas_AdcClampVoltages.v_clamp0     /* [V, float] map clamp X voltage to battery X */
