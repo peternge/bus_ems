@@ -2,32 +2,46 @@
 #include "AdcCfg.h"
 #include "VoltMeas.h"
 #include "GpioCfg.h"
+#include "RelDrv.h"
 
-TaskHandle_t TaskMgr_Handle_1s;
+TaskHandle_t TaskMgr_Handle_Main;
+u64 TaskMgr_TaskDelayed_Cntr = 0;
 
 void TaskMgr_Init(void)
 {
-    xTaskCreatePinnedToCore(TaskMgr_1s, "TaskMgr_1s", 2048, NULL, configMAX_PRIORITIES - 1, &TaskMgr_Handle_1s, 0);
+    TaskMgr_TaskDelayed_Cntr = 0;
+    xTaskCreatePinnedToCore(TaskMgr_Main, "TaskMgr_Main", 2048, NULL, configMAX_PRIORITIES - 1, &TaskMgr_Handle_Main, 0);
 }
 
 
-task TaskMgr_1s(void * pvParameters)
+task TaskMgr_Main(void * pvParameters)
 {
+    TickType_t last_wake_time = 0;
+    BaseType_t was_delayed = 0;
+    last_wake_time = xTaskGetTickCount();
+
     for(;;)
     {
-        ESP_LOGI("TaskMgr", "1 s Task");
+        /* wait until task cycle */
+        was_delayed = xTaskDelayUntil(&last_wake_time, pdMS_TO_TICKS(PARAM_TASK_PERIOD_MS_U32));
 
+        if (was_delayed == pdFALSE)
+        {
+            TaskMgr_TaskDelayed_Cntr++;
+            ESP_LOGI("TaskMgr", "Task could not be completed in given cycle time. Task delayed counter: %llu", TaskMgr_TaskDelayed_Cntr);
+        }
+
+        /* perform measurement */
         GpioCfg_ActivateMeasurement();
-        vTaskDelay(pdMS_TO_TICKS(10));
         AdcCfg_MeasureOneshot();
         VoltMeas_ConvertAdcToVoltage();
         VoltMeas_ReportVoltages();
 
-        vTaskDelay(pdMS_TO_TICKS(500));
         GpioCfg_MeasureInputs(0);
         GpioCfg_ReportInputs();
-        //GpioCfg_DeactivateMeasurement();
+        GpioCfg_DeactivateMeasurement();
 
-        vTaskDelay(pdMS_TO_TICKS(500));
+        /* perform logic according to measurement */
+        RelDrv_Operate();
     }
 }

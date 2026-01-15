@@ -6,7 +6,8 @@
 enum RelDrv_State_en {
     RELDRV_BAT = 0,
     RELDRV_EXT,
-    RELDRV_FAILSAFE
+    RELDRV_FAILSAFE,
+    RELDRV_INIT
 };
 
 enum RelDrv_BatState_en
@@ -40,21 +41,22 @@ struct RelDrv_BatteryState_st {
     enum RelDrv_BatState_en RelDrv_BatState_2;
 };
 
-enum RelDrv_State_en RelDrv_State;
-enum RelDrv_State_en RelDrv_SwitchRequest;
+void RelDrv_Init(void);
+void RelDrv_Operate(void);
+void RelDrv_IdentifyAndSetSwitchRequest(void);
+void RelDrv_PlausibilityCheck(void);
+u8 RelDrv_CheckPlausibilityFor_BatteryState(u8);
+u8 RelDrv_CheckPlausibilityFor_ExternalState(u8);
+void RelDrv_ResetCounters(void);
+void RelDrv_PerformSwitchRequest(void);
+void RelDrv_InterpretMeasurements(void);
+void RelDrv_UpdateBatteryState(enum RelDrv_BatState_en *, float *);
 
-struct RelDrv_BatteryState_st RelDrv_BatteryState = {.RelDrv_BatState_0 = BATSTATE_OFF, .RelDrv_BatState_1 = BATSTATE_OFF, .RelDrv_BatState_2 = BATSTATE_OFF};
-enum RelDrv_ExternalState_en RelDrv_ExternalState = EXTSTATE_OFF;
-enum RelDrv_InverterSupplyState_en RelDrv_InverterSupply_State = INVSPLYSTATE_OFF;
-
-enum RelDrv_RelaisState_en RelDrv_BatteryRelais0_State = RELSTATE_OFF;
-enum RelDrv_RelaisState_en RelDrv_BatteryRelais1_State = RELSTATE_OFF;
-enum RelDrv_RelaisState_en RelDrv_BatteryRelais2_State = RELSTATE_OFF;
-enum RelDrv_RelaisState_en RelDrv_ChargerRelais_State = RELSTATE_OFF;
-
-u8 RelDrv_FailureActive = 0;
-u8 RelDrv_ChargerEnableCntr = 0;
-u8 RelDrv_ChargerDisableCntr = 0;
-
+void RelDrv_ReportAllStates(void);
+void RelDrv_ReportBatteryState(u8, enum RelDrv_BatState_en *);
+void RelDrv_ReportRelDrvState(void);
+void RelDrv_ReportExternalState(void);
+void RelDrv_ReportInvSplyState(void);
+void RelDrv_ReportRelaisState(void);
 
 #endif
