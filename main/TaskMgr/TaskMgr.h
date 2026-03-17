@@ -7,5 +7,6 @@
 
 void TaskMgr_Init(void);
 task TaskMgr_Main(void * pvParameters);
+task TaskMgr_Network(void * pvParameters);
 
 #endif

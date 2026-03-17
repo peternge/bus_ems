@@ -10,5 +10,6 @@
 #include "freertos/task.h"
 #include "driver/gpio.h"
 #include "esp_wifi.h"
+#include "nvs_flash.h"
 
 #endif

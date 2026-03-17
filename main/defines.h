@@ -2,6 +2,7 @@
 #define DEFINES
 
 #include "includes.h"
+#include "credentials.h"
 
 /* Default Defines */
 typedef unsigned long long u64;
@@ -18,12 +19,16 @@ typedef void task;
 /* Project Specific Defines */
 
 /* network and communication parameters */
-#define PARAM_WIFI_SSID_STR                              "apetito wlan"                         /* [-, str] WIFI SSID */
-#define PARAM_WIFI_PASS_STR                              "04309120775152084382"                 /* [-, str] password string for WIFI connection */
+#define PARAM_NETWORKING_ENABLED_U8                      1                                      /* [-, u8] defines whether the network modules (WIFI, OTA Flashing) are enabled */
 #define PARAM_WIFI_SCAN_TIME_U32                         50                                     /* [ms, u32] max scan time for WIFI connection */
 
 /* task cycle time */
-#define PARAM_TASK_PERIOD_MS_U32                         500                                    /* [ms, u32] task period in ms */
+#define PARAM_TASK_MAIN_PERIOD_MS_U32                    500                                    /* [ms, u32] task period in ms */
+#define PARAM_TASK_NETWORK_PERIOD_MS_U32                 2000                                   /* [ms, u32] task period in ms */
+
+/* task priorities */
+#define PARAM_TASK_MAIN_PRIORITY_U16                     configMAX_PRIORITIES                   /* [-, u16] priority of main task */
+#define PARAM_TASK_NETWORK_PRIORITY_U16                  0                                      /* [-, u16] priority of network task */
 
 /* transistor wait time after measurement activation */
 #define PARAM_TRANS_ACT_DEACT_TIME_MS_U32                5                                      /* [ms, u32] wait time after measurement actication and deactivation (transistor edge) ms */
